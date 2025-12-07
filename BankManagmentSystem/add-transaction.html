@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New Transaction</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Bank Management</div>
+    <div class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transactions.html">Transactions</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel" style="max-width:700px;margin:0 auto;">
+      <div id="api-status" style="padding:12px;border-radius:6px;margin-bottom:16px;display:none;background:#fef3c7;border-left:4px solid #f59e0b;">
+        <strong>⚠ Notice:</strong> <span id="api-status-text"></span>
+      </div>
+      
+      <h2>Record Transaction</h2>
+
+      <form id="tx-form" class="form">
+        <div class="form-row">
+          <label for="customer-select">Customer *</label>
+          <select id="customer-select" required>
+            <option value="">-- Select Customer --</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="account-select">Account *</label>
+          <select id="account-select" required>
+            <option value="">-- Select Account --</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Transaction Type *</label>
+          <div style="display:flex;gap:20px;">
+            <label style="display:flex;align-items:center;gap:8px;">
+              <input type="radio" name="tx-type" value="deposit" checked required />
+              <span>Deposit (Add Money)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;">
+              <input type="radio" name="tx-type" value="withdraw" required />
+              <span>Withdraw (Remove Money)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Description *</label>
+          <input id="description" type="text" placeholder="e.g., Salary, Cheque Deposit" required />
+        </div>
+
+        <div class="form-row">
+          <label for="amount">Amount ($) *</label>
+          <input id="amount" type="number" step="0.01" min="0" placeholder="0.00" required />
+        </div>
+
+        <div class="form-row">
+          <label for="source">Source (for deposits) *</label>
+          <select id="source">
+            <option value="salary">Salary</option>
+            <option value="business">Business</option>
+            <option value="saving">Savings</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Record Transaction</button>
+          <a class="btn ghost" href="transactions.html">Cancel</a>
+        </div>
+      </form>
+
+      <!-- Success Message Section (Hidden by default) -->
+      <div id="success-section" style="display:none;text-align:center;padding:40px 20px;">
+        <div style="font-size:60px;margin-bottom:20px;">✓</div>
+        <h2 style="color:#059669;margin:0 0 10px 0;">Transaction Completed Successfully!</h2>
+        <p style="color:#666;margin:0 0 30px 0;font-size:1.1rem;">The transaction has been processed and saved to database.</p>
+        
+        <div style="padding:16px;background:#f0f9ff;border-radius:8px;margin-bottom:30px;text-align:left;">
+          <p style="margin:8px 0;"><strong>Customer:</strong> <span id="success-customer"></span></p>
+          <p style="margin:8px 0;"><strong>Account:</strong> <span id="success-account"></span></p>
+          <p style="margin:8px 0;"><strong>Type:</strong> <span id="success-type"></span></p>
+          <p style="margin:8px 0;"><strong>Description:</strong> <span id="success-description"></span></p>
+          <p style="margin:8px 0;border-top:1px solid #ccc;padding-top:8px;"><strong>Amount:</strong> <span id="success-amount" style="font-weight:bold;color:#059669;font-size:1.2rem;"></span></p>
+          <p style="margin:8px 0;"><strong>Source:</strong> <span id="success-source"></span></p>
+          <p style="margin:8px 0;"><strong>Reference #:</strong> <span id="success-reference"></span></p>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn primary" onclick="window.location.href='add-transaction.html'">Add Another</button>
+          <button class="btn secondary" onclick="window.location.href='transfer.html'">Transfer Money</button>
+          <button class="btn ghost" onclick="window.location.href='transactions.html'">View All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/add-transaction.js"></script>
+</body>
+</html>
+
+
+  <script src="scripts/add-transaction.js"></script>
+</body>
+</html>

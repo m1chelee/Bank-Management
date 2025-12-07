@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalStorage Debug</title>
+</head>
+<body>
+    <h1>LocalStorage Contents</h1>
+    <pre id="output"></pre>
+    <button onclick="location.reload()">Refresh</button>
+    
+    <script>
+        const output = document.getElementById('output');
+        const keys = Object.keys(localStorage);
+        output.textContent = 'Keys: ' + JSON.stringify(keys, null, 2) + '\n\n';
+        
+        for (let key of keys) {
+            output.textContent += `${key}:\n${JSON.stringify(JSON.parse(localStorage.getItem(key) || '{}'), null, 2)}\n\n`;
+        }
+    </script>
+</body>
+</html>

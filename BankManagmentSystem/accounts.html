@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accounts Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Bank Management</div>
+    <div class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transactions.html">Transactions</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Bank Accounts</h2>
+      </div>
+
+      <div id="account-form-section" class="hidden">
+        <form id="account-form" class="form">
+          <h3 id="form-title">New Account</h3>
+          
+          <div class="form-row">
+            <label for="form-customer">Customer *</label>
+            <select id="form-customer" required>
+              <option value="">-- Select Customer --</option>
+            </select>
+          </div>
+
+          <div id="customer-details-box" style="padding:12px;background:#f0f9ff;border-radius:8px;margin-bottom:16px;display:none;border-left:4px solid #0369a1;">
+            <p style="margin:0 0 8px 0;"><strong>Customer Details</strong></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Name:</span> <span id="detail-fullname" style="font-weight:bold;"></span></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Email:</span> <span id="detail-email"></span></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Phone:</span> <span id="detail-phone"></span></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Address:</span> <span id="detail-address"></span></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Account Type:</span> <span id="detail-account-type" style="padding:2px 8px;border-radius:4px;background:#e0f2fe;color:#0369a1;"></span></p>
+            <p style="margin:4px 0;"><span style="color:#666;">Status:</span> <span id="detail-status" style="padding:2px 8px;border-radius:4px;"></span></p>
+          </div>
+
+          <div class="form-row">
+            <label for="form-account-number">Account Number (Auto-Generated IBAN) *</label>
+            <input id="form-account-number" type="text" readonly style="background:#f3f4f6;cursor:not-allowed;" />
+            <small style="color:#666;margin-top:4px;display:block;">IBAN will be generated automatically</small>
+          </div>
+
+          <div class="form-row">
+            <label for="form-account-type">Account Type *</label>
+            <select id="form-account-type" required>
+              <option value="checking">Checking</option>
+              <option value="savings">Savings</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Save Account</button>
+            <button class="btn ghost" type="button" onclick="cancelForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="accounts-list-section">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Account Number</th>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Balance</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-tbody">
+            <tr><td colspan="6" class="center muted">Loading accounts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/accounts.js"></script>
+</body>
+</html>

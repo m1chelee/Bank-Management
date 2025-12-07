@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customers Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Bank Management</div>
+    <div class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transactions.html">Transactions</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Customer Management</h2>
+      </div>
+
+      <div id="customer-form-section" class="hidden">
+        <form id="customer-form" class="form">
+          <h3 id="form-title">New Customer</h3>
+          <input type="hidden" id="form-customer-id" />
+          
+          <div class="form-row">
+            <label for="form-fullname">Full Name *</label>
+            <input id="form-fullname" type="text" placeholder="John Doe" required />
+          </div>
+
+          <div class="form-row">
+            <label for="form-email">Email *</label>
+            <input id="form-email" type="email" placeholder="john@example.com" required />
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit" id="form-submit-btn">Create Customer</button>
+            <button class="btn ghost" type="button" onclick="cancelForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="customers-list-section">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customers-tbody">
+            <tr><td colspan="6" class="center muted">Loading customers...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/customers.js"></script>
+</body>
+</html>

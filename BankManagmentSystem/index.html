@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bank Management System - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Bank Management System</div>
+    <div class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transactions.html">Transactions</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">👥 Total Customers</div>
+        <div id="total-customers" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🏧 Total Accounts</div>
+        <div id="total-accounts" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">💰 Total Balance</div>
+        <div id="total-balance" class="stat-value">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📊 Today's Transactions</div>
+        <div id="today-transactions" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <a class="action-btn" href="customers.html?action=add">
+        <div class="action-icon">➕</div>
+        <div class="action-label">Add Customer</div>
+      </a>
+      <a class="action-btn" href="add-account.html">
+        <div class="action-icon">🏦</div>
+        <div class="action-label">Create Account</div>
+      </a>
+      <a class="action-btn" href="add-transaction.html">
+        <div class="action-icon">💸</div>
+        <div class="action-label">New Transaction</div>
+      </a>
+      <a class="action-btn" href="transfer.html">
+        <div class="action-icon">🔄</div>
+        <div class="action-label">Transfer Money</div>
+      </a>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="panel full-width">
+        <div class="panel-header">
+          <h3>📋 Active Customers</h3>
+          <a class="btn primary small" href="customers.html">View All</a>
+        </div>
+        <div id="customers-container" style="overflow-x:auto;">
+          <table class="data-table" id="customers-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Account Type</th>
+                <th>Status</th>
+                <th>Accounts</th>
+                <th>Balance</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody">
+              <tr><td colspan="9" class="center muted">Loading customers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel full-width">
+        <div class="panel-header">
+          <h3>🏧 Bank Accounts</h3>
+          <a class="btn primary small" href="accounts.html">View All</a>
+        </div>
+        <div id="accounts-container" style="overflow-x:auto;">
+          <table class="data-table" id="accounts-table">
+            <thead>
+              <tr>
+                <th>Account ID</th>
+                <th>Account Number (IBAN)</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Balance</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody">
+              <tr><td colspan="8" class="center muted">Loading accounts...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel full-width">
+        <div class="panel-header">
+          <h3>📊 Recent Transactions</h3>
+          <a class="btn primary small" href="transactions.html">View All</a>
+        </div>
+        <div id="transactions-container" style="overflow-x:auto;">
+          <table class="data-table" id="transactions-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Customer</th>
+                <th>Account (IBAN)</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Amount</th>
+                <th>Reference</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-tbody">
+              <tr><td colspan="8" class="center muted">Loading transactions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel full-width">
+        <div class="panel-header">
+          <h3>🔄 Transfer History</h3>
+          <a class="btn primary small" href="transfer.html">New Transfer</a>
+        </div>
+        <div id="transfers-container" style="overflow-x:auto;">
+          <table class="data-table" id="transfers-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>From Account</th>
+                <th>From Customer</th>
+                <th>To Account</th>
+                <th>To Customer</th>
+                <th>Amount</th>
+                <th>Reference</th>
+              </tr>
+            </thead>
+            <tbody id="transfers-tbody">
+              <tr><td colspan="7" class="center muted">No transfers yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel full-width">
+        <div class="panel-header">
+          <h3>📈 Summary Statistics</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+          <div style="padding:16px;background:#f0f9ff;border-radius:8px;">
+            <p style="margin:0 0 8px 0;color:#666;font-size:0.9rem;">Total Deposits</p>
+            <p id="total-deposits" style="margin:0;font-size:1.5rem;font-weight:bold;color:#059669;">$0.00</p>
+          </div>
+          <div style="padding:16px;background:#fef3c7;border-radius:8px;">
+            <p style="margin:0 0 8px 0;color:#666;font-size:0.9rem;">Total Withdrawals</p>
+            <p id="total-withdrawals" style="margin:0;font-size:1.5rem;font-weight:bold;color:#ea580c;">$0.00</p>
+          </div>
+          <div style="padding:16px;background:#fee2e2;border-radius:8px;">
+            <p style="margin:0 0 8px 0;color:#666;font-size:0.9rem;">Total Transfers</p>
+            <p id="total-transfers" style="margin:0;font-size:1.5rem;font-weight:bold;color:#ef4444;">$0.00</p>
+          </div>
+          <div style="padding:16px;background:#e0e7ff;border-radius:8px;">
+            <p style="margin:0 0 8px 0;color:#666;font-size:0.9rem;">Active Accounts</p>
+            <p id="active-accounts" style="margin:0;font-size:1.5rem;font-weight:bold;color:#1f6feb;">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/index.js"></script>
+</body>
+</html>

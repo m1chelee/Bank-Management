@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Account</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Add Bank Account</div>
+    <div class="nav">
+      <a href="customers.html">Customers</a>
+      <a href="index.html">Dashboard</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel" style="max-width:640px;margin:0 auto;">
+      <h2>Create New Account</h2>
+      
+      <form id="account-form" class="form">
+        <div class="form-row">
+          <label for="customer">Select Customer *</label>
+          <select id="customer" required></select>
+        </div>
+
+        <div id="customer-info" style="padding:12px;background:#f0f9ff;border-radius:8px;margin-bottom:16px;display:none;border-left:4px solid #0369a1;">
+          <p style="margin:0 0 8px 0;"><strong>Customer Details</strong></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Name:</span> <span id="selected-customer-name" style="font-weight:bold;"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Email:</span> <span id="selected-customer-email"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Phone:</span> <span id="selected-customer-phone"></span></p>
+        </div>
+
+        <div class="form-row">
+          <label for="acc-number">Account Number (Auto-Generated IBAN)</label>
+          <input id="acc-number" name="acc-number" type="text" readonly style="background:#f3f4f6;cursor:not-allowed;" />
+          <small style="color:#666;margin-top:4px;display:block;">IBAN will be generated automatically</small>
+        </div>
+
+        <div class="form-row">
+          <label for="acc-type">Account Type</label>
+          <select id="acc-type">
+            <option value="checking">Checking</option>
+            <option value="savings">Savings</option>
+            <option value="business">Business</option>
+            <option value="investment">Investment</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="initial-balance">Initial Balance ($)</label>
+          <input id="initial-balance" name="initial-balance" type="number" step="0.01" value="0" min="0" />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Create Account</button>
+          <a class="btn ghost" href="customers.html">Cancel</a>
+        </div>
+      </form>
+      
+      <div id="success-section" style="display:none;text-align:center;padding:40px 20px;">
+        <div style="font-size:60px;margin-bottom:20px;">✓</div>
+        <h2 style="color:#059669;margin:0 0 10px 0;">Account Created Successfully!</h2>
+        <p style="color:#666;margin:0 0 30px 0;font-size:1.1rem;">The client account is successfully created and saved to database.</p>
+        
+        <div style="padding:16px;background:#f0f9ff;border-radius:8px;margin-bottom:30px;text-align:left;">
+          <p style="margin:8px 0;"><strong>Account ID:</strong> <span id="success-account-id"></span></p>
+          <p style="margin:8px 0;"><strong>Account Number (IBAN):</strong> <span id="success-account-number"></span></p>
+          <p style="margin:8px 0;"><strong>Customer:</strong> <span id="success-customer-name"></span></p>
+          <p style="margin:8px 0;"><strong>Type:</strong> <span id="success-account-type"></span></p>
+          <p style="margin:8px 0;"><strong>Initial Balance:</strong> $<span id="success-account-balance"></span></p>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn primary" onclick="window.location.href='add-transaction.html?accountId=' + document.getElementById('success-account-id').textContent">Add Transaction</button>
+          <button class="btn secondary" onclick="window.location.href='transfer.html'">Transfer Money</button>
+          <button class="btn ghost" onclick="window.location.href='customers.html'">Back to Customers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/add-account.js"></script>
+</body>
+</html>

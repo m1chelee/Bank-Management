@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Transfer Money</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏦 Transfer Money</div>
+    <div class="nav">
+      <a href="customers.html">Customers</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="index.html">Dashboard</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="panel" style="max-width:680px;margin:0 auto;">
+      <h2>Transfer Money Between Accounts</h2>
+      
+      <form id="transfer-form" class="form">
+        <div class="form-row">
+          <label for="from-account">From Account *</label>
+          <select id="from-account" required>
+            <option value="">-- Select Account --</option>
+          </select>
+        </div>
+
+        <div id="from-account-details" style="padding:12px;background:#f0f9ff;border-radius:8px;margin-bottom:16px;display:none;border-left:4px solid #0369a1;">
+          <p style="margin:4px 0;"><span style="color:#666;">Customer:</span> <span id="from-customer-name" style="font-weight:bold;"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Account Number:</span> <span id="from-account-number"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Available Balance:</span> <span id="from-account-balance" style="font-weight:bold;color:#059669;"></span></p>
+        </div>
+
+        <div class="form-row">
+          <label for="to-account">To Account *</label>
+          <select id="to-account" required>
+            <option value="">-- Select Account --</option>
+          </select>
+        </div>
+
+        <div id="to-account-details" style="padding:12px;background:#f9f5f0;border-radius:8px;margin-bottom:16px;display:none;border-left:4px solid #ea580c;">
+          <p style="margin:4px 0;"><span style="color:#666;">Customer:</span> <span id="to-customer-name" style="font-weight:bold;"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Account Number:</span> <span id="to-account-number"></span></p>
+          <p style="margin:4px 0;"><span style="color:#666;">Account Type:</span> <span id="to-account-type"></span></p>
+        </div>
+
+        <div class="form-row">
+          <label for="amount">Transfer Amount ($) *</label>
+          <input id="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+
+        <div class="form-row">
+          <label for="description">Description / Reference</label>
+          <input id="description" type="text" placeholder="e.g., Payment for services" />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Transfer Money</button>
+          <a class="btn ghost" href="accounts.html">Cancel</a>
+        </div>
+      </form>
+      
+      <div id="success-section" style="display:none;text-align:center;padding:40px 20px;">
+        <div style="font-size:60px;margin-bottom:20px;">✓</div>
+        <h2 style="color:#059669;margin:0 0 10px 0;">Transfer Completed Successfully!</h2>
+        <p style="color:#666;margin:0 0 30px 0;font-size:1.1rem;">The money transfer has been processed and saved to database.</p>
+        
+        <div style="padding:16px;background:#f0f9ff;border-radius:8px;margin-bottom:30px;text-align:left;">
+          <p style="margin:8px 0;"><strong>From Account:</strong> <span id="success-from-account"></span></p>
+          <p style="margin:8px 0;"><strong>From Customer:</strong> <span id="success-from-customer"></span></p>
+          <p style="margin:8px 0;"><strong>To Account:</strong> <span id="success-to-account"></span></p>
+          <p style="margin:8px 0;"><strong>To Customer:</strong> <span id="success-to-customer"></span></p>
+          <p style="margin:8px 0;border-top:1px solid #ccc;padding-top:8px;"><strong>Amount Transferred:</strong> <span id="success-amount" style="font-weight:bold;color:#059669;font-size:1.2rem;"></span></p>
+          <p style="margin:8px 0;"><strong>Reference:</strong> <span id="success-reference"></span></p>
+          <p style="margin:8px 0;"><strong>Date & Time:</strong> <span id="success-timestamp"></span></p>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn primary" onclick="window.location.href='transfer.html'">New Transfer</button>
+          <button class="btn ghost" onclick="window.location.href='transactions.html'">View All Transactions</button>
+          <button class="btn ghost" onclick="window.location.href='accounts.html'">Back to Accounts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/transfer.js"></script>
+</body>
+</html>

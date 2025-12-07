@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Customer</title>
+  <link rel="stylesheet" href="css/style.css">
+ </head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Add Customer</div>
+      <div class="nav">
+        <a href="customers.html">Customers</a>
+        <a href="index.html">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:640px;margin:0 auto;">
+      <form id="customer-form">
+        <div class="form-row">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="text" required />
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Create Customer</button>
+          <a class="btn secondary" href="customers.html">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="scripts/add-customer.js"></script>
+</body>
+</html>
